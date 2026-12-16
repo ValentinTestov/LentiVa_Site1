@@ -1,5 +1,12 @@
 [
   {
+    "version": "1.1.0",
+    "text": {
+      "ru": "Обновление LAB. Палитры из фото, рулетка идей, экспорт PNG и TXT, Помодоро и быстрые наброски по своим референсам.",
+      "en": "LAB update. Image palettes, prompt roulette, PNG and TXT export, Pomodoro and timed sketches with your own references."
+    }
+  },
+  {
     "version": "1.0.0",
     "text": {
       "ru": "Первый выпуск Creative Edition. Рабочий стол, каталог проектов, три инструмента и конструктор заказа.",

@@ -22,7 +22,7 @@ export async function load() {
     return res.json()
   }
   await Promise.all([
-    ...[...collections, 'system', 'profile', 'changelog'].map(
+    ...[...collections, 'system', 'profile', 'changelog', 'ideas'].map(
       async (name) => (db[name] = await json('data/' + name)),
     ),
     ...['ru', 'en'].map(async (lang) => (dict[lang] = await json('locales/' + lang))),

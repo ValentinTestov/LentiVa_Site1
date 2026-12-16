@@ -1,0 +1,620 @@
+{
+  "hero": [
+    {
+      "genre": "urban",
+      "ru": "Уличный музыкант",
+      "en": "A street musician"
+    },
+    {
+      "genre": "urban",
+      "ru": "Мастер старых вывесок",
+      "en": "A vintage sign painter"
+    },
+    {
+      "genre": "urban",
+      "ru": "Велокурьер",
+      "en": "A bicycle courier"
+    },
+    {
+      "genre": "urban",
+      "ru": "Хозяйка цветочной лавки",
+      "en": "A florist"
+    },
+    {
+      "genre": "urban",
+      "ru": "Реставратор фресок",
+      "en": "A mural restorer"
+    },
+    {
+      "genre": "urban",
+      "ru": "Дирижёр без оркестра",
+      "en": "A conductor without an orchestra"
+    },
+    {
+      "genre": "urban",
+      "ru": "Танцовщица в плаще",
+      "en": "A dancer in a raincoat"
+    },
+    {
+      "genre": "urban",
+      "ru": "Фотограф с плёночной камерой",
+      "en": "A film photographer"
+    },
+    {
+      "genre": "urban",
+      "ru": "Последний киномеханик",
+      "en": "The last projectionist"
+    },
+    {
+      "genre": "urban",
+      "ru": "Водитель ночного трамвая",
+      "en": "A night tram driver"
+    },
+    {
+      "genre": "fantasy",
+      "ru": "Хранитель маяка",
+      "en": "A lighthouse keeper"
+    },
+    {
+      "genre": "fantasy",
+      "ru": "Ведьма с бумажным зонтом",
+      "en": "A witch with a paper parasol"
+    },
+    {
+      "genre": "fantasy",
+      "ru": "Лис в рыцарских латах",
+      "en": "A fox in plate armour"
+    },
+    {
+      "genre": "fantasy",
+      "ru": "Дух зимнего леса",
+      "en": "A winter forest spirit"
+    },
+    {
+      "genre": "fantasy",
+      "ru": "Подмастерье алхимика",
+      "en": "An alchemist’s apprentice"
+    },
+    {
+      "genre": "fantasy",
+      "ru": "Картограф с рогами оленя",
+      "en": "A cartographer with antlers"
+    },
+    {
+      "genre": "fantasy",
+      "ru": "Бродячий фокусник",
+      "en": "A wandering magician"
+    },
+    {
+      "genre": "fantasy",
+      "ru": "Призрак в парадном костюме",
+      "en": "A ghost in formal wear"
+    },
+    {
+      "genre": "fantasy",
+      "ru": "Собирательница созвездий",
+      "en": "A constellation collector"
+    },
+    {
+      "genre": "fantasy",
+      "ru": "Кузнец из облаков",
+      "en": "A blacksmith made of clouds"
+    },
+    {
+      "genre": "future",
+      "ru": "Механик в скафандре",
+      "en": "A mechanic in a spacesuit"
+    },
+    {
+      "genre": "future",
+      "ru": "Курьер с реактивным ранцем",
+      "en": "A courier with a jetpack"
+    },
+    {
+      "genre": "future",
+      "ru": "Пилот грузового дрона",
+      "en": "A cargo drone pilot"
+    },
+    {
+      "genre": "future",
+      "ru": "Робот из цветного стекла",
+      "en": "A stained glass robot"
+    },
+    {
+      "genre": "future",
+      "ru": "Кибернетический садовник",
+      "en": "A cybernetic gardener"
+    },
+    {
+      "genre": "future",
+      "ru": "Проводница звёздного поезда",
+      "en": "A star train attendant"
+    },
+    {
+      "genre": "future",
+      "ru": "Диджей с голографической маской",
+      "en": "A DJ in a holographic mask"
+    },
+    {
+      "genre": "future",
+      "ru": "Археолог с Луны",
+      "en": "A lunar archaeologist"
+    },
+    {
+      "genre": "future",
+      "ru": "Инженер со сменными руками",
+      "en": "An engineer with modular arms"
+    },
+    {
+      "genre": "future",
+      "ru": "Марафонец на пружинах",
+      "en": "A runner on spring stilts"
+    },
+    {
+      "genre": "nature",
+      "ru": "Геолог с тяжёлым рюкзаком",
+      "en": "A geologist with a heavy pack"
+    },
+    {
+      "genre": "nature",
+      "ru": "Смотрительница заповедника",
+      "en": "A park ranger"
+    },
+    {
+      "genre": "nature",
+      "ru": "Путешественник с соколом",
+      "en": "A traveller with a falcon"
+    },
+    {
+      "genre": "nature",
+      "ru": "Ботаник с этюдником",
+      "en": "A botanist with a sketchbox"
+    },
+    {
+      "genre": "nature",
+      "ru": "Скалолаз в яркой куртке",
+      "en": "A climber in a bright jacket"
+    },
+    {
+      "genre": "nature",
+      "ru": "Ловец жемчуга",
+      "en": "A pearl diver"
+    },
+    {
+      "genre": "nature",
+      "ru": "Исследовательница пещер",
+      "en": "A cave explorer"
+    },
+    {
+      "genre": "nature",
+      "ru": "Дрессировщик сов",
+      "en": "An owl trainer"
+    },
+    {
+      "genre": "nature",
+      "ru": "Лётчик полярной авиации",
+      "en": "A polar pilot"
+    },
+    {
+      "genre": "nature",
+      "ru": "Пчеловод в сетке",
+      "en": "A beekeeper in a veil"
+    }
+  ],
+  "action": [
+    {
+      "ru": "ловит ускользающую карту",
+      "en": "catches a drifting map"
+    },
+    {
+      "ru": "завязывает узел одной рукой",
+      "en": "ties a knot with one hand"
+    },
+    {
+      "ru": "открывает старый чемодан",
+      "en": "opens a battered suitcase"
+    },
+    {
+      "ru": "прыгает через лужу",
+      "en": "jumps over a puddle"
+    },
+    {
+      "ru": "сворачивает мокрый плащ",
+      "en": "rolls up a wet cloak"
+    },
+    {
+      "ru": "оборачивается на звук",
+      "en": "turns towards a sound"
+    },
+    {
+      "ru": "удерживает равновесие на одной ноге",
+      "en": "balances on one foot"
+    },
+    {
+      "ru": "пытается поймать отражение",
+      "en": "tries to catch a reflection"
+    },
+    {
+      "ru": "прячет письмо за спиной",
+      "en": "hides a letter behind their back"
+    },
+    {
+      "ru": "протягивает руку за пределы кадра",
+      "en": "reaches out of frame"
+    },
+    {
+      "ru": "спускается по верёвке",
+      "en": "descends on a rope"
+    },
+    {
+      "ru": "пускает бумажный самолётик",
+      "en": "launches a paper plane"
+    },
+    {
+      "ru": "расправляет огромный парус",
+      "en": "unfurls a huge sail"
+    },
+    {
+      "ru": "поднимает с земли разбитую маску",
+      "en": "picks up a broken mask"
+    },
+    {
+      "ru": "смотрит сквозь цветное стекло",
+      "en": "looks through coloured glass"
+    },
+    {
+      "ru": "балансирует на узкой балке",
+      "en": "balances on a narrow beam"
+    },
+    {
+      "ru": "поправляет перчатки",
+      "en": "adjusts their gloves"
+    },
+    {
+      "ru": "закрывает глаза от вспышки",
+      "en": "shields their eyes from a flash"
+    },
+    {
+      "ru": "рисует мелом на стене",
+      "en": "draws on a wall with chalk"
+    },
+    {
+      "ru": "тащит сундук на колёсах",
+      "en": "pulls a chest on wheels"
+    }
+  ],
+  "place": [
+    {
+      "genre": "urban",
+      "ru": "на заброшенном вокзале",
+      "en": "in an abandoned train station"
+    },
+    {
+      "genre": "urban",
+      "ru": "между крышами старого города",
+      "en": "between old town rooftops"
+    },
+    {
+      "genre": "urban",
+      "ru": "на ночном рынке",
+      "en": "at a night market"
+    },
+    {
+      "genre": "urban",
+      "ru": "на лестнице музея",
+      "en": "on the museum stairs"
+    },
+    {
+      "genre": "urban",
+      "ru": "в пустом бассейне",
+      "en": "in an empty swimming pool"
+    },
+    {
+      "genre": "urban",
+      "ru": "внутри часовой башни",
+      "en": "inside a clock tower"
+    },
+    {
+      "genre": "urban",
+      "ru": "в кабине канатной дороги",
+      "en": "in a cable car"
+    },
+    {
+      "genre": "urban",
+      "ru": "на балконе кинотеатра",
+      "en": "on a cinema balcony"
+    },
+    {
+      "genre": "urban",
+      "ru": "в стеклянном переходе",
+      "en": "on a glass skywalk"
+    },
+    {
+      "genre": "urban",
+      "ru": "в мастерской под мостом",
+      "en": "in a workshop under a bridge"
+    },
+    {
+      "genre": "fantasy",
+      "ru": "в библиотеке под водой",
+      "en": "in an underwater library"
+    },
+    {
+      "genre": "fantasy",
+      "ru": "на спине каменного кита",
+      "en": "on the back of a stone whale"
+    },
+    {
+      "genre": "fantasy",
+      "ru": "у ворот летающего замка",
+      "en": "at the gates of a flying castle"
+    },
+    {
+      "genre": "fantasy",
+      "ru": "в оранжерее великана",
+      "en": "in a giant’s greenhouse"
+    },
+    {
+      "genre": "fantasy",
+      "ru": "в чайной на краю мира",
+      "en": "in a teahouse at the edge of the world"
+    },
+    {
+      "genre": "fantasy",
+      "ru": "на мосту из корней",
+      "en": "on a bridge of roots"
+    },
+    {
+      "genre": "fantasy",
+      "ru": "среди затопленных статуй",
+      "en": "among submerged statues"
+    },
+    {
+      "genre": "fantasy",
+      "ru": "под куполом из витражей",
+      "en": "beneath a stained glass dome"
+    },
+    {
+      "genre": "fantasy",
+      "ru": "в саду колокольчиков",
+      "en": "in a garden of bells"
+    },
+    {
+      "genre": "fantasy",
+      "ru": "в галерее живых портретов",
+      "en": "in a gallery of living portraits"
+    },
+    {
+      "genre": "future",
+      "ru": "в ангаре на орбите",
+      "en": "in an orbital hangar"
+    },
+    {
+      "genre": "future",
+      "ru": "на крыше мегабашни",
+      "en": "atop a megatower"
+    },
+    {
+      "genre": "future",
+      "ru": "в вагоне магнитного поезда",
+      "en": "on a maglev train"
+    },
+    {
+      "genre": "future",
+      "ru": "у входа в криокамеру",
+      "en": "by a cryogenic chamber"
+    },
+    {
+      "genre": "future",
+      "ru": "на ферме под куполом",
+      "en": "on a farm under a dome"
+    },
+    {
+      "genre": "future",
+      "ru": "в лифте между планетами",
+      "en": "in an interplanetary elevator"
+    },
+    {
+      "genre": "future",
+      "ru": "на станции переработки роботов",
+      "en": "in a robot recycling plant"
+    },
+    {
+      "genre": "future",
+      "ru": "среди антенн в пустыне",
+      "en": "among antennas in a desert"
+    },
+    {
+      "genre": "future",
+      "ru": "в оранжевом марсианском порту",
+      "en": "in an orange Martian port"
+    },
+    {
+      "genre": "future",
+      "ru": "на складе голограмм",
+      "en": "in a hologram warehouse"
+    },
+    {
+      "genre": "nature",
+      "ru": "между ледяными скалами",
+      "en": "between icy cliffs"
+    },
+    {
+      "genre": "nature",
+      "ru": "на соляном озере",
+      "en": "on a salt lake"
+    },
+    {
+      "genre": "nature",
+      "ru": "у водопада в джунглях",
+      "en": "by a jungle waterfall"
+    },
+    {
+      "genre": "nature",
+      "ru": "на чёрном песке",
+      "en": "on black sand"
+    },
+    {
+      "genre": "nature",
+      "ru": "в тени секвойи",
+      "en": "in the shade of a redwood"
+    },
+    {
+      "genre": "nature",
+      "ru": "на тропе над облаками",
+      "en": "on a path above the clouds"
+    },
+    {
+      "genre": "nature",
+      "ru": "в лодке среди кувшинок",
+      "en": "in a boat amid water lilies"
+    },
+    {
+      "genre": "nature",
+      "ru": "на уступе вулкана",
+      "en": "on a volcanic ledge"
+    },
+    {
+      "genre": "nature",
+      "ru": "в бамбуковой роще",
+      "en": "in a bamboo grove"
+    },
+    {
+      "genre": "nature",
+      "ru": "у входа в грот",
+      "en": "at the mouth of a grotto"
+    }
+  ],
+  "lighting": [
+    {
+      "ru": "Холодный рассвет",
+      "en": "Cold dawn"
+    },
+    {
+      "ru": "Резкий полуденный свет",
+      "en": "Hard midday light"
+    },
+    {
+      "ru": "Тёплые блики от огня",
+      "en": "Warm flickering firelight"
+    },
+    {
+      "ru": "Лунный контровой свет",
+      "en": "Moonlit rim light"
+    },
+    {
+      "ru": "Свет сквозь густой туман",
+      "en": "Light through dense fog"
+    },
+    {
+      "ru": "Блики от воды снизу",
+      "en": "Water reflections from below"
+    },
+    {
+      "ru": "Синие сумерки и один фонарь",
+      "en": "Blue dusk with a single lantern"
+    },
+    {
+      "ru": "Узкая полоса света поперёк лица",
+      "en": "A thin band of light across the face"
+    },
+    {
+      "ru": "Низкое солнце и длинные тени",
+      "en": "Low sun with long shadows"
+    },
+    {
+      "ru": "Мягкая тень перед грозой",
+      "en": "Soft shade before a storm"
+    },
+    {
+      "ru": "Красный и бирюзовый свет",
+      "en": "Red and turquoise lighting"
+    },
+    {
+      "ru": "Свет сквозь резную решётку",
+      "en": "Light through a carved screen"
+    },
+    {
+      "ru": "Отражения после ливня",
+      "en": "Reflections after rain"
+    },
+    {
+      "ru": "Яркий луч сверху",
+      "en": "A bright beam from above"
+    },
+    {
+      "ru": "Силуэт на фоне заката",
+      "en": "A silhouette against the sunset"
+    },
+    {
+      "ru": "Мягкое рассеянное освещение",
+      "en": "Soft diffused light"
+    }
+  ],
+  "challenge": [
+    {
+      "ru": "Соберите сцену из трёх тонов",
+      "en": "Build the scene with three values"
+    },
+    {
+      "ru": "Сместите горизонт к нижнему краю",
+      "en": "Place the horizon near the bottom"
+    },
+    {
+      "ru": "Покажите движение складками ткани",
+      "en": "Show movement through folds of fabric"
+    },
+    {
+      "ru": "Оставьте один цветовой акцент",
+      "en": "Use a single accent colour"
+    },
+    {
+      "ru": "Посмотрите на героя сверху",
+      "en": "Use a bird’s-eye view"
+    },
+    {
+      "ru": "Нарисуйте с уровня земли",
+      "en": "Draw from ground level"
+    },
+    {
+      "ru": "Спрячьте половину кадра в тени",
+      "en": "Keep half the frame in shadow"
+    },
+    {
+      "ru": "Сделайте акцент на руках",
+      "en": "Emphasise the hands"
+    },
+    {
+      "ru": "Сведите детали к простым пятнам",
+      "en": "Reduce detail to simple shapes"
+    },
+    {
+      "ru": "Ведите взгляд по диагонали",
+      "en": "Lead the eye diagonally"
+    },
+    {
+      "ru": "Ограничьтесь двумя цветами",
+      "en": "Use only two colours"
+    },
+    {
+      "ru": "Используйте силуэт на переднем плане",
+      "en": "Frame the shot with a silhouette"
+    },
+    {
+      "ru": "Покажите следы недавнего события",
+      "en": "Show traces of a recent event"
+    },
+    {
+      "ru": "Стройте композицию на кругах",
+      "en": "Use circles to compose the scene"
+    },
+    {
+      "ru": "Сделайте три миниатюры за пять минут",
+      "en": "Draw three thumbnails in five minutes"
+    },
+    {
+      "ru": "Оставьте треть листа пустой",
+      "en": "Keep a third of the page empty"
+    }
+  ]
+}

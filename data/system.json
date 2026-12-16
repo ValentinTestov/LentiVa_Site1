@@ -1,7 +1,7 @@
 {
   "name": "LentiVa OS",
   "edition": "Creative Edition",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "apps": {
     "core": "CORE",
     "lab": "LAB",

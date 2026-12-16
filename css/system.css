@@ -399,8 +399,11 @@ dialog {
   width: min(750px, 100%);
   height: min(650px, 100%);
 }
-.window[data-app='settings'],
 .window[data-app='app'] {
+  width: min(825px, 100%);
+  height: min(716px, 100%);
+}
+.window[data-app='settings'] {
   width: min(560px, 100%);
   height: min(590px, 100%);
 }

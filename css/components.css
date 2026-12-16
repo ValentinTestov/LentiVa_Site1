@@ -564,52 +564,6 @@ input[type='checkbox'] {
   background: var(--soft);
   color: var(--muted);
 }
-.palette {
-  display: flex;
-  border-radius: 13px;
-  overflow: hidden;
-  height: 80%;
-  margin-bottom: 20px;
-}
-.palette button {
-  flex: 1;
-  display: grid;
-  place-content: end center;
-  padding: 12px 0;
-}
-.palette button:focus-visible {
-  outline-offset: -4px;
-}
-.palette span {
-  font: 12px var(--mono);
-  background: var(--card);
-  padding: 6px;
-  border-radius: 6px;
-  display: grid;
-  justify-items: center;
-  gap: 4px;
-}
-.practice {
-  display: flex;
-  min-height: 100%;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  gap: 22px;
-  max-width: 520px;
-  margin: auto;
-}
-.practice output {
-  font-weight: 650;
-  font-size: min(19cqi, 100px);
-  line-height: 1;
-  letter-spacing: -0.08em;
-  font-variant-numeric: tabular-nums;
-}
-.practice input {
-  max-width: 120px;
-}
 /* Preferences */
 .prefs > div {
   display: flex;
@@ -765,19 +719,6 @@ input[type='checkbox'] {
   }
   .choices button {
     font-size: 12px;
-  }
-  .palette {
-    flex-direction: column;
-  }
-  .palette button {
-    place-content: center end;
-    padding: 0 16px;
-  }
-  .palette span {
-    display: flex;
-  }
-  .practice {
-    gap: 16px;
   }
   .order-fields {
     grid-template-columns: minmax(0, 1fr);

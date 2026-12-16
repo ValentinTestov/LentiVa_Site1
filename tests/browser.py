@@ -84,6 +84,7 @@ def desktop(b):
         p.wait_for_function("document.querySelector('.frame video').currentTime > 0")
     p.click(".toolbar [data-go=lab]")
     p.click("[data-go='lab/tools']")
+    expect(find(".tool-card")).to_have_count(3)
     p.click("[data-go='app/palette']")
     expect(find("[data-color]")).to_have_count(5)
     colors = find("[data-color]").all_text_contents()
@@ -91,7 +92,7 @@ def desktop(b):
     assert colors != find("[data-color]").all_text_contents()
     p.click(".active [data-wm=close]")
     p.click("[data-go='app/ideas']")
-    expect(find(".practice h2")).to_be_visible()
+    expect(find(".ideas h2")).to_be_visible()
     p.click(".active [data-wm=close]")
     p.click("[data-go='app/timer']")
     p.click(".practice .primary")
@@ -137,6 +138,175 @@ def desktop(b):
     expect(find(".active .titlebar")).to_contain_text("Settings")
     p.close()
     print("OK SUPPLY, order, language, persistent preferences")
+
+
+def download(p, name, ext):
+    with p.expect_download(timeout=10000) as result:
+        p.click(f"[data-file={ext}]")
+    file = result.value
+    assert file.suggested_filename == f"LentiVa-{name}.{ext}"
+    if ext == "png":
+        content = file.path().read_bytes()
+        assert content.startswith(b"\x89PNG\r\n\x1a\n")
+        dimensions = tuple(int.from_bytes(content[i:i+4], "big") for i in (16, 20))
+        assert dimensions == ((1260, 750) if name == "palette" else (1200, 1400))
+        assert len(content) > 10000
+        return
+    return file.path().read_text("utf-8-sig")
+
+
+def generators(b):
+    p = setup(b, 390, 844, True)
+    p.goto(BASE+"#app/palette")
+    find = p.locator
+    p.select_option("[name=quantity]", "8")
+    expect(find("[data-color]")).to_have_count(8)
+    p.click("[data-edit-color='1']")
+    p.fill("[name=hex]", "#3AC")
+    p.press("[name=hex]", "Enter")
+    expect(find("[data-color]").nth(1)).to_have_text("#33AACC")
+    p.select_option("[name=scheme]", "triad")
+    p.select_option("[name=mood]", "muted")
+    p.click("[data-new]")
+    expect(find("[data-color]").nth(1)).to_have_text("#33AACC")
+    p.click("[data-step=past]")
+    expect(find("[data-pin='1']")).to_have_attribute("aria-pressed", "true")
+    p.click("[data-step=future]")
+    before = find("[data-color]").all_text_contents()
+    p.set_input_files(".lab-tool input[type=file]", "assets/icons/lab.webp")
+    expect(find("#notice")).to_have_text("Палитра собрана из фото")
+    after = find("[data-color]").all_text_contents()
+    assert after != before and after[1] == "#33AACC"
+    p.select_option("[name=ink]", "1")
+    p.select_option("[name=surface]", "1")
+    expect(find(".proof-info strong")).to_have_text("1.00:1")
+    expect(find(".proof-info small")).to_contain_text("Ниже AA")
+    p.click("[data-gray]")
+    expect(find(".colors.gray")).to_be_visible()
+    p.click("[data-fav]")
+    p.select_option("[name=notation]", "RGB")
+    expect(find("[data-color]").nth(1)).to_have_text("rgb(51, 170, 204)")
+    txt = download(p, "palette", "txt")
+    assert len(txt.splitlines()) == 8 and "rgb(51, 170, 204)" in txt
+    assert "--color-2: #33AACC;" in download(p, "palette", "css")
+    download(p, "palette", "png")
+    p.reload()
+    p.click("[data-library]")
+    p.click("[data-load='0']")
+    assert find("[data-color]").all_text_contents() == after
+    print("OK palette editing, harmony, pin, undo, extraction, WCAG, library, TXT, CSS, PNG")
+    p.click(".active [data-wm=close]")
+    p.goto(BASE+"#app/ideas")
+    p.select_option("[name=genre]", "fantasy")
+    p.click("[data-pin='0']")
+    rows = find(".reel-tape > strong")
+    before = rows.all_text_contents()
+    p.click("[data-spin]")
+    spun = rows.all_text_contents()
+    assert before[0] == spun[0] and all(x != y for x, y in zip(before[1:], spun[1:]))
+    p.click("[data-roll='4']")
+    final = rows.all_text_contents()
+    assert final[:4] == spun[:4] and final[4] != spun[4]
+    p.click("[data-step=past]")
+    assert rows.all_text_contents() == spun
+    p.click("[data-step=future]")
+    p.click("[data-fav]")
+    text = download(p, "ideas", "txt")
+    assert all(x in text for x in final)
+    download(p, "ideas", "png")
+    p.reload()
+    p.click("[data-library]")
+    p.click("[data-load='0']")
+    assert rows.all_text_contents() == final
+    p.click("[data-action=language]")
+    expect(find(".ideas h2")).to_be_visible()
+    expect(find("html")).to_have_attribute("lang", "en")
+    assert rows.all_text_contents() != final
+    expect(find("[data-fav]")).to_have_attribute("aria-pressed", "true")
+    p.close()
+    print("OK prompt roulette, lock, reroll, history, bilingual favourites, PNG and TXT")
+
+
+def sketch_sessions(b):
+    p = setup(b, 390, 844, True)
+    p.goto(BASE+"#app/timer")
+    find = p.locator
+    p.click("[data-mode=pomodoro]")
+    expect(find("output")).to_have_text("25:00")
+    p.fill("[name=focus]", "11")
+    p.click("[data-play]")
+    expect(find("[data-play]")).to_have_attribute("aria-label", "Пауза")
+    expect(find("[name=focus]")).to_be_disabled()
+    p.click("[data-skip]")
+    expect(find(".dial-label")).to_have_text("Перерыв")
+    p.click("[data-play]")
+    p.click("[data-reset]")
+    p.fill("[name=cycles]", "1")
+    p.click("[data-skip]")
+    expect(find(".dial-label")).to_have_text("Длинный перерыв")
+    p.reload()
+    p.click("[data-mode=pomodoro]")
+    expect(find("output")).to_have_text("11:00")
+    p.click("[data-mode=quick]")
+    expect(find("[data-begin]")).to_be_disabled()
+    expect(find(".ref-images img")).to_have_count(0)
+    requests = []
+    # Chromium may revalidate the static favicon when minimizing changes the hash.
+    def record_request(r):
+        if r.url.startswith("http") and (r.method, r.url) != ("GET", BASE+"favicon.svg"):
+            requests.append((r.method, r.url))
+    p.on("request", record_request)
+    sample = Path("assets/icons/core.webp").read_bytes()
+    batch = [{"name":f"test-{i}.webp", "mimeType":"image/webp", "buffer":sample} for i in range(26)]
+    p.set_input_files("#ref-input", batch)
+    expect(find(".ref-images img")).to_have_count(25, timeout=15000)
+    expect(find("[data-add-refs]")).to_be_disabled()
+    p.click("[data-remove-ref='3']")
+    expect(find(".ref-images img")).to_have_count(24)
+    p.click("[data-clear-refs]")
+    expect(find("[data-begin]")).to_be_disabled()
+    broken = {"name":"damaged.png", "mimeType":"image/png", "buffer":b"not a png"}
+    p.set_input_files("#ref-input", [broken, *batch[:2]])
+    expect(find(".ref-images img")).to_have_count(2)
+    p.uncheck("[name=shuffle]")
+    p.click("[data-seconds='30']")
+    expect(find(".series-length b")).to_have_text("01:00")
+    p.click("[data-begin]")
+    photo = find(".ref-image img")
+    expect(photo).to_have_attribute("alt", "test-0.webp")
+    p.wait_for_function("document.querySelector('.ref-image img').naturalWidth > 0")
+    p.click("[data-filter=thirds]")
+    p.click("[data-filter=gray]")
+    p.click("[data-filter=flip]")
+    expect(find(".thirds")).to_be_visible()
+    expect(find(".ref-image img.flip.gray")).to_be_visible()
+    p.click("[data-skip]")
+    expect(photo).to_have_attribute("alt", "test-1.webp")
+    p.click("[data-prev]")
+    expect(photo).to_have_attribute("alt", "test-0.webp")
+    p.click("[data-wm=min]")
+    p.click("[data-toggle='app/timer']")
+    expect(find("[data-play]")).to_have_attribute("aria-label", "Продолжить")
+    p.set_viewport_size({"width":844,"height":390})
+    expect(find(".session-top")).to_be_visible()
+    title = find(".active .titlebar").bounding_box()
+    assert find(".session-top").bounding_box()["y"] >= title["y"] + title["height"] - 1
+    p.set_viewport_size({"width":390,"height":844})
+    p.click("[data-setup]")
+    p.fill("[name=seconds]", "1")
+    p.click("[data-begin]")
+    expect(find(".session-done")).to_be_visible(timeout=8000)
+    storage = p.evaluate("JSON.stringify(localStorage)")
+    assert "data:image" not in storage and "test-0.webp" not in storage
+    assert not requests, requests
+    p.click(".active [data-wm=close]")
+    p.goto(BASE+"#app/timer")
+    p.click("[data-mode=quick]")
+    expect(find(".ref-images img")).to_have_count(0)
+    expect(find("[data-begin]")).to_be_disabled()
+    p.close()
+    print("OK Pomodoro, sketch session limit, local photos, filters, pause, rotation and finish")
+
 
 
 def manager(b):
@@ -197,7 +367,7 @@ def mobile(b):
         p.wait_for_selector(".shortcut")
         if w < 720:
             assert p.locator("#wall").bounding_box()["height"] + 48 < p.locator("h1").bounding_box()["y"]
-        for path in ["core","core/socials","lab","lab/tools","service/commission","supply","settings","manager"]:
+        for path in ["core","core/socials","lab","lab/tools","app/palette","app/ideas","app/timer","service/commission","supply","settings","manager"]:
             p.goto(BASE+"?manager=1#"+path)
             p.wait_for_selector(".active .content > :not(.spinner)")
             p.wait_for_timeout(80)
@@ -215,6 +385,8 @@ with sync_playwright() as pw:
     browser = getattr(pw,ENGINE).launch(**launch)
     try:
         desktop(browser)
+        generators(browser)
+        sketch_sessions(browser)
         manager(browser)
         mobile(browser)
     finally:

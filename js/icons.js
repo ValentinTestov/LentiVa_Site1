@@ -1,4 +1,21 @@
 const shapes = {
+  lock: '<rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 1 1 10 0v3M12 15v2"/>',
+  unlock:
+    '<rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10-1M12 15v2"/>',
+  dice: '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 8h.01M8 16h.01M12 12h.01M16 8h.01M16 16h.01" stroke-width="3"/>',
+  shuffle:
+    '<path d="M3 6h2q3 0 7 6t7 6h2m-3-3 3 3-3 3M3 18h2q2 0 4-3m6-6q2-3 4-3h2m-3-3 3 3-3 3"/>',
+  refresh: '<path d="M20 5v6h-6M4 19v-6h6M4 9a8 8 0 0 1 15-1l1 3M4 13l1 3a8 8 0 0 0 15-1"/>',
+  contrast:
+    '<circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3v18a9 9 0 0 0 0-18Z"/>',
+  flip: '<path d="M12 2v20M9 6 2 18h7zm6 0 7 12h-7z"/>',
+  play: '<path d="m6 4 14 8-14 8Z" fill="currentColor"/>',
+  pause: '<path d="M8 5v14M16 5v14" stroke-width="4"/>',
+  skip: '<path d="M19 4v16M4 5l11 7-11 7Z"/>',
+  export: '<path d="M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5"/>',
+  map: '<path d="M12 22S4 15 4 9a8 8 0 1 1 16 0q0 6-8 13Z"/><circle cx="12" cy="9" r="3"/>',
+  spark: '<path d="M11 3Q10 12 2 13q8 1 9 9 1-8 9-9-8-1-9-10ZM19 2v6m-3-3h6"/>',
+  edit: '<path d="M4 16 16 4l4 4L8 20H4zm10-9 3 3"/>',
   logo: '<path fill="currentColor" stroke="none" d="M0 20 9 4h6L6 20zm9 0 9-16h6l-9 16z"/>',
   search: '<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/>',
   grid: '<rect x="3" y="3" width="7" height="7" rx="1.7"/><rect x="14" y="3" width="7" height="7" rx="1.7"/><rect x="3" y="14" width="7" height="7" rx="1.7"/><rect x="14" y="14" width="7" height="7" rx="1.7"/>',

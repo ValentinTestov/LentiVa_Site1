@@ -6,10 +6,10 @@
       "en": "Palette generator"
     },
     "description": {
-      "ru": "Создайте палитру и скопируйте HEX-коды.",
-      "en": "Generate a palette and copy HEX codes."
+      "ru": "Цветовые гармонии, палитра из фото и проверка контраста.",
+      "en": "Colour harmonies, image palettes and contrast checks."
     },
-    "version": "1.0",
+    "version": "2.0",
     "status": "Stable",
     "mode": "window",
     "module": "palette.js",
@@ -24,11 +24,11 @@
       "en": "Drawing prompts"
     },
     "description": {
-      "ru": "Совместите героя, место и настроение.",
-      "en": "Combine a character, a place and a mood."
+      "ru": "Рулетка сюжетов с закреплением деталей и экспортом в PNG и TXT.",
+      "en": "Spin a prompt, lock details and export PNG or TXT."
     },
-    "version": "0.9",
-    "status": "Beta",
+    "version": "1.0",
+    "status": "Stable",
     "mode": "window",
     "module": "ideas.js",
     "url": "",
@@ -42,51 +42,15 @@
       "en": "Sketch timer"
     },
     "description": {
-      "ru": "Сессии для рисования с натуры.",
-      "en": "Timed life drawing sessions."
+      "ru": "Таймер, Помодоро и быстрые наброски по своим фото.",
+      "en": "Timer, Pomodoro and quick sketches from your own photos."
     },
-    "version": "0.1",
-    "status": "Experimental",
+    "version": "1.0",
+    "status": "Beta",
     "mode": "fullscreen",
     "module": "timer.js",
     "url": "",
     "icon": "timer",
-    "published": true
-  },
-  {
-    "id": "light",
-    "title": {
-      "ru": "Калькулятор освещения",
-      "en": "Lighting calculator"
-    },
-    "description": {
-      "ru": "Расчёт освещённости в помещении.",
-      "en": "Room lighting estimates."
-    },
-    "version": "",
-    "status": "Coming Soon",
-    "mode": "window",
-    "module": "",
-    "url": "",
-    "icon": "light",
-    "published": true
-  },
-  {
-    "id": "check",
-    "title": {
-      "ru": "Приёмка квартиры",
-      "en": "Apartment checklist"
-    },
-    "description": {
-      "ru": "Чек-лист для осмотра квартиры.",
-      "en": "A checklist for inspecting your apartment."
-    },
-    "version": "",
-    "status": "Coming Soon",
-    "mode": "window",
-    "module": "",
-    "url": "",
-    "icon": "check",
     "published": true
   }
 ]
