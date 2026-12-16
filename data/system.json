@@ -1,7 +1,7 @@
 {
   "name": "LentiVa OS",
   "edition": "Creative Edition",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "apps": {
     "core": "CORE",
     "lab": "LAB",
@@ -35,5 +35,43 @@
     "LentiVa Merchandise"
   ],
   "metrikaId": null,
-  "siteUrl": "https://valentintestov.github.io/LentiVa_Site1/"
+  "siteUrl": "https://valentintestov.github.io/LentiVa_Site1/",
+  "poseLevels": [
+    {
+      "id": "beginner",
+      "hours": 5,
+      "title": {
+        "ru": "Новичок",
+        "en": "Beginner"
+      },
+      "color": "#FF5A14"
+    },
+    {
+      "id": "practitioner",
+      "hours": 25,
+      "title": {
+        "ru": "Практик",
+        "en": "Practitioner"
+      },
+      "color": "#B6EF18"
+    },
+    {
+      "id": "advanced",
+      "hours": 50,
+      "title": {
+        "ru": "Продвинутый",
+        "en": "Advanced"
+      },
+      "color": "#AA84FF"
+    },
+    {
+      "id": "master",
+      "hours": 100,
+      "title": {
+        "ru": "Мастер",
+        "en": "Master"
+      },
+      "color": "#FFBE32"
+    }
+  ]
 }

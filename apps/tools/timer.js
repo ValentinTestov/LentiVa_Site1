@@ -1,4 +1,4 @@
-import { t } from '../../js/localization.js'
+import { db, l, t } from '../../js/localization.js'
 import { read, store } from '../../js/settings.js'
 import { $, icon, btn, handle, notify, e } from '../../js/ui.js'
 import { tone } from '../../js/audio.js'
@@ -18,6 +18,13 @@ import {
   orderOf,
 } from './clock.js'
 import { referencePanel, bindReferences } from './references.js'
+import { createJournal, practiceNow, consumePose } from './practice.js'
+import { certificatePanel, practiceLink } from './certificates.js'
+
+let journal
+function tabs(mode) {
+  return `<div class="timer-tabs">${[...modes, 'certificates'].map((key) => `<button data-mode="${key}" title="${t(key)}" aria-label="${t(key)}" data-go="app/timer${key === 'clockMode' ? '' : '/' + key}" aria-pressed="${mode === key}">${key === 'certificates' ? icon('medal', 18) : ''}${t(key)}</button>`).join('')}</div>`
+}
 
 const presets = [15, 30, 60, 120, 300, 600]
 const pretty = (seconds) =>
@@ -71,7 +78,7 @@ function normal(c) {
 }
 function setup(s, c) {
   const count = s.files.length * c.passes
-  return `<div class="clock-layout quick-setup">
+  return `${practiceLink(journal)}<div class="clock-layout quick-setup">
   ${referencePanel(s.files, s.loading)}
   <div class="clock-settings">${durationForm(c)}
     <div class="pass-setting">${number('passes', c.passes, t('passes'), 1, 5)}${check('shuffle', c.shuffle)}</div>
@@ -84,7 +91,8 @@ function session(s, c, url) {
   if (c.done)
     return `<div class="session-done">${icon('check', 48)}
  <h2>${t('sessionDone')}</h2>
- <p>${t('refs')} · ${c.order.length} &nbsp; / &nbsp; ${pretty(c.seconds)}</p>
+ <p>${t('poseSession')} · ${timeLabel(Math.floor(s.sessionMs / 1000))}</p>
+ ${practiceLink(journal, s.newLevel)}
  <div class="timer-controls"><button class="btn primary" data-begin>${icon('refresh', 17)}${t('repeat')}</button>
  <button class="btn soft" data-setup>${t('endSession')}</button></div></div>`
   const toggles = [
@@ -113,21 +121,74 @@ function session(s, c, url) {
  </div>`
 }
 
-export function mount(root, { state: s }) {
+export function mount(root, { state: s, path }) {
   root.classList.add('lab-tool', 'timer-tool')
-  s.mode ??= 'clockMode'
+  journal ??= createJournal(db.system.poseLevels, read, store)
+  const view = path.split('/')[2] || 'clockMode'
+  const prev = s.clocks?.[s.mode]
+  if (prev && view !== s.mode) {
+    if (prev.mode !== 'quick') {
+      tick(prev)
+      pause(prev)
+    } else if (prev.done) s.started = false
+    s.resumePose = false
+  }
+  if (view === 'certificates') {
+    root.innerHTML = `<div class="timer-workspace cert-view">${tabs(view)}<section class="award-panel"></section></div>`
+    return certificatePanel($('.award-panel', root), s, journal)
+  }
+  s.mode = modes.includes(view) ? view : 'clockMode'
   s.files ??= []
   s.clocks ??= Object.fromEntries(
     modes.map((mode) => [mode, create(mode, read('timer.' + mode, {}))]),
   )
   const current = () => s.clocks[s.mode]
   const practicing = () => s.mode === 'quick' && s.started
+  let buffered = 0,
+    through = 0,
+    warned = false
   let imageUrl,
     loop,
     observer,
     wake,
     pending = false,
     disposed = false
+  // The current photo's remaining time is the single source of truth for
+  // credit. Flush partial poses on every transition and once a second during play.
+  function account(flush = false) {
+    const c = current()
+    if (!practicing()) return
+    if (c.end) {
+      const now = practiceNow()
+      const end = Math.min(now, c.end)
+      const elapsed = consumePose(c, now)
+      if (elapsed) {
+        buffered += elapsed
+        through = end
+      }
+    }
+    if (buffered && (flush || !c.end || buffered >= 1000)) {
+      const { credited, awards } = journal.record(buffered, through)
+      buffered = 0
+      s.sessionMs += credited
+      if (awards.length) {
+        s.newLevel = awards.at(-1)
+        s.selectedLevel = s.newLevel.id
+        notify(t('poseUnlocked') + ' · ' + l(s.newLevel.title))
+      }
+      if (journal.unsaved && !warned) {
+        warned = true
+        notify(t('poseVolatile'))
+      }
+    }
+  }
+  function stopPose() {
+    const c = current()
+    const running = !!c.end
+    account(true)
+    c.end = 0
+    return running
+  }
   function saved() {
     const c = current()
     store(
@@ -140,7 +201,7 @@ export function mount(root, { state: s }) {
     if (imageUrl) URL.revokeObjectURL(imageUrl)
     imageUrl = undefined
   }
-  function draw() {
+  function draw(runPose = false) {
     if (disposed) return
     releasePhoto()
     const c = current()
@@ -161,13 +222,24 @@ export function mount(root, { state: s }) {
           photo.width = Math.floor(scale * photo.naturalWidth)
           photo.height = Math.floor(scale * photo.naturalHeight)
         }
-        photo.onload = fit
+        const toggle = $('[data-play]', root)
+        toggle.disabled = true
+        photo.onload = () => {
+          if (!photo.isConnected || disposed) return
+          fit()
+          toggle.disabled = false
+          if (runPose && visible()) play(c, practiceNow())
+          sync()
+        }
+        photo.onerror = () => {
+          if (photo.isConnected) notify(t('poseUnavailable'))
+        }
         observer = new ResizeObserver(fit)
         observer.observe(view)
       }
     } else {
       root.innerHTML = `<div class="timer-workspace">
-     <div class="timer-tabs">${modes.map((key) => `<button data-mode="${key}" aria-pressed="${s.mode === key}">${t(key)}</button>`).join('')}</div>
+     ${tabs(s.mode)}
      ${s.mode === 'quick' ? setup(s, c) : normal(c)}</div>`
     }
     sync()
@@ -206,15 +278,41 @@ export function mount(root, { state: s }) {
   }
   function update() {
     const c = current()
+    if (practicing()) {
+      if (!c.end) return
+      account()
+      if (c.left > 0) {
+        paint()
+        return
+      }
+      advance(c)
+      tone('done')
+      if (c.done && !s.newLevel) notify(t('sessionDone'))
+      draw(!c.done)
+      return
+    }
     if (tick(c)) {
       tone('done')
-      if (c.mode !== 'quick' || c.done)
-        notify(t(c.done ? (c.mode === 'quick' ? 'sessionDone' : 'done') : c.phase))
+      notify(t(c.done ? 'done' : c.phase))
       draw()
     } else paint()
   }
   function switchPlay() {
     const c = current()
+    if (practicing()) {
+      if ($('[data-play]', root)?.disabled || c.done) return
+      if (c.end) {
+        stopPose()
+        if (!c.left) {
+          advance(c)
+          draw()
+          return
+        }
+      } else if (visible()) play(c, practiceNow())
+      tone('tick')
+      sync()
+      return
+    }
     if (c.end) {
       const changed = tick(c)
       pause(c)
@@ -227,7 +325,7 @@ export function mount(root, { state: s }) {
     sync()
   }
   function goSetup() {
-    pause(current())
+    stopPose()
     s.started = false
     reset(current())
     current().order = []
@@ -273,14 +371,6 @@ export function mount(root, { state: s }) {
     }
   }
   const disposeRefs = bindReferences(root, s, draw)
-  handle(root, '[data-mode]', (el) => {
-    if (s.mode === el.dataset.mode) return
-    tick(current())
-    pause(current())
-    s.mode = el.dataset.mode
-    draw()
-    root.scrollTop = 0
-  })
   handle(root, '[data-seconds]', (el) => {
     const c = current()
     c[c.mode === 'quick' ? 'seconds' : 'duration'] = +el.dataset.seconds
@@ -293,22 +383,25 @@ export function mount(root, { state: s }) {
   handle(root, '[data-reset]', () => {
     const c = current()
     if (practicing()) {
+      const running = stopPose()
       c.left = duration(c)
-      if (c.end) play(c)
+      draw(running)
+      return
     } else reset(c)
     draw()
   })
   handle(root, '[data-skip]', () => {
+    const running = practicing() && stopPose()
     advance(current())
-    draw()
+    draw(running)
   })
   handle(root, '[data-prev]', () => {
     const c = current()
     if (c.index) {
+      const running = stopPose()
       c.index--
       c.left = duration(c)
-      if (c.end) play(c)
-      draw()
+      draw(running)
     }
   })
   handle(root, '[data-setup]', goSetup)
@@ -317,8 +410,9 @@ export function mount(root, { state: s }) {
     if (!s.files.length || s.loading) return
     c.order = orderOf(s.files.length, c.passes, c.shuffle)
     s.started = true
-    play(c)
-    draw()
+    s.sessionMs = 0
+    s.newLevel = null
+    draw(true)
     root.scrollTop = 0
     tone()
   })
@@ -333,6 +427,7 @@ export function mount(root, { state: s }) {
     return (
       !disposed &&
       document.visibilityState === 'visible' &&
+      !document.querySelector('dialog[open]') &&
       root.closest('.window')?.classList.contains('active')
     )
   }
@@ -359,11 +454,18 @@ export function mount(root, { state: s }) {
       pending = false
     }
   }
+  function suspend() {
+    if (practicing() && current().end) {
+      stopPose()
+      if (!current().left) {
+        advance(current())
+        draw()
+      } else sync()
+    }
+  }
   function visibility() {
-    if (practicing() && !visible() && current().end) {
-      pause(current())
-      sync()
-    } else if (visible() && current().end) update()
+    if (!visible()) suspend()
+    else if (current().end) update()
     screen()
   }
   function keys(ev) {
@@ -388,9 +490,21 @@ export function mount(root, { state: s }) {
   document.addEventListener('keydown', keys)
   document.addEventListener('visibilitychange', visibility)
   document.addEventListener('windows', visibility)
-  tick(current())
-  draw()
+  const dialogs = new MutationObserver(visibility)
+  document
+    .querySelectorAll('dialog')
+    .forEach((node) => dialogs.observe(node, { attributes: true, attributeFilter: ['open'] }))
+  window.addEventListener('pagehide', suspend)
+  if (!practicing()) tick(current())
+  draw(s.resumePose)
+  s.resumePose = false
   return () => {
+    if (practicing()) {
+      s.resumePose = stopPose()
+      if (!current().left && !current().done) advance(current())
+    }
+    dialogs.disconnect()
+    window.removeEventListener('pagehide', suspend)
     disposed = true
     clearInterval(loop)
     releasePhoto()

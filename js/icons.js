@@ -1,4 +1,6 @@
 const shapes = {
+  medal:
+    '<path d="m8 13-3 8 4-1 2 2 1-6m4-3 3 8-4-1-2 2-1-6"/><circle cx="12" cy="8.5" r="6.5"/><path d="m9.4 8.5 1.8 1.8 3.5-3.6"/>',
   lock: '<rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 1 1 10 0v3M12 15v2"/>',
   unlock:
     '<rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10-1M12 15v2"/>',

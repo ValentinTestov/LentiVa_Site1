@@ -42,10 +42,10 @@
       "en": "Sketch timer"
     },
     "description": {
-      "ru": "Таймер, Помодоро и быстрые наброски по своим фото.",
-      "en": "Timer, Pomodoro and quick sketches from your own photos."
+      "ru": "Помодоро, быстрые наброски по фото и сертификаты за практику рисования поз.",
+      "en": "Pomodoro, timed sketches from your photos and pose drawing certificates."
     },
-    "version": "1.0",
+    "version": "1.1",
     "status": "Beta",
     "mode": "fullscreen",
     "module": "timer.js",

@@ -309,6 +309,90 @@ def sketch_sessions(b):
 
 
 
+def certificates(b):
+    p = setup(b, 390, 844, True)
+    p.goto(BASE+"#app/timer/certificates")
+    find = p.locator
+    records = "lv.posePractice.v1"
+
+    def progress():
+        return p.evaluate("key => JSON.parse(localStorage.getItem(key))", records)
+
+    def pdf(earned):
+        selector = "[data-pdf=earned]" if earned else "[data-pdf=sample]"
+        expect(find(selector)).to_be_enabled()
+        with p.expect_download(timeout=15000) as result:
+            p.click(selector)
+        file = result.value
+        assert ("SAMPLE" in file.suggested_filename) != earned
+        content = file.path().read_bytes()
+        assert content.startswith(b"%PDF-") and content.endswith(b"%%EOF\n")
+        assert content.count(b"/Type /Page ") == 1
+        assert b"/MediaBox [0 0 841.89 595.28]" in content
+        offset = int(content.rsplit(b"startxref\n", 1)[1].splitlines()[0])
+        assert content[offset:].startswith(b"xref\n")
+        return content
+
+    def in_pdf(content, text):
+        return text.encode("utf-16-be").hex().encode() in content
+
+    expect(find(".award-option")).to_have_count(4)
+    expect(find(".award-total strong")).to_have_text("00:00:00")
+    for level in ["master", "advanced", "practitioner", "beginner"]:
+        p.click(f"[data-level={level}]")
+        expect(find("[data-pdf=sample]")).to_be_enabled()
+        expect(find("[data-pdf=earned]")).to_have_count(0)
+    sample = pdf(False)
+    assert in_pdf(sample, "Гость") and in_pdf(sample, "ОБРАЗЕЦ")
+    assert progress() is None
+    # Bring this isolated browser very close to the threshold, then run real poses.
+    p.evaluate("key => localStorage.setItem(key, JSON.stringify({ms: 17998500}))", records)
+    p.click("[data-mode=quick]")
+    expect(find(".window")).to_have_count(1)
+    p.set_input_files("#ref-input", "assets/icons/core.webp")
+    p.click("[data-seconds='15']")
+    p.click("[data-begin]")
+    expect(find("[data-play]")).to_have_attribute("aria-label", "Пауза")
+    p.wait_for_timeout(280)
+    p.click("[data-play]")
+    paused = progress()
+    assert 17998500 < paused["ms"] < 18000000
+    p.wait_for_timeout(600)
+    assert paused == progress()
+    p.click("[data-play]")
+    p.wait_for_function("key => !!JSON.parse(localStorage.getItem(key)).earned.beginner", arg=records)
+    p.click("[data-wm=min]")
+    hidden = progress()
+    p.wait_for_timeout(400)
+    p.click("[data-toggle='app/timer']")
+    assert hidden == progress()
+    p.click("[data-skip]")
+    expect(find(".session-done .practice-link")).to_contain_text("Новичок")
+    p.click(".practice-link")
+    expect(find("[data-level=beginner]")).to_have_attribute("aria-pressed", "true")
+    p.fill("[data-artist]", "Тестовый Художник")
+    earned = pdf(True)
+    code = progress()["earned"]["beginner"]["number"]
+    assert in_pdf(earned, "Тестовый Художник") and in_pdf(earned, code)
+    assert not in_pdf(earned, "ОБРАЗЕЦ")
+    assert "Художник" not in p.evaluate("JSON.stringify(localStorage)")
+    p.click("[data-level=practitioner]")
+    expect(find("[data-pdf=sample]")).to_be_enabled()
+    p.click("[data-mode=quick]")
+    expect(find(".ref-images img")).to_have_count(1)
+    p.click("[data-mode=certificates]")
+    p.reload()
+    expect(find("[data-pdf=earned]")).to_be_enabled()
+    expect(find("[data-artist]")).to_have_value("")
+    p.click("[data-action=language]")
+    expect(find("[data-pdf=earned]")).to_contain_text("Download PDF")
+    assert in_pdf(pdf(True), code)
+    assert progress() == hidden
+    p.close()
+    print("OK guest practice time, pause, threshold, certificate preview, A4 PDF, name and reissue")
+
+
+
 def manager(b):
     p = setup(b)
     p.goto(BASE+"?manager=1#manager")
@@ -367,7 +451,7 @@ def mobile(b):
         p.wait_for_selector(".shortcut")
         if w < 720:
             assert p.locator("#wall").bounding_box()["height"] + 48 < p.locator("h1").bounding_box()["y"]
-        for path in ["core","core/socials","lab","lab/tools","app/palette","app/ideas","app/timer","service/commission","supply","settings","manager"]:
+        for path in ["core","core/socials","lab","lab/tools","app/palette","app/ideas","app/timer","app/timer/quick","app/timer/certificates","service/commission","supply","settings","manager"]:
             p.goto(BASE+"?manager=1#"+path)
             p.wait_for_selector(".active .content > :not(.spinner)")
             p.wait_for_timeout(80)
@@ -387,6 +471,7 @@ with sync_playwright() as pw:
         desktop(browser)
         generators(browser)
         sketch_sessions(browser)
+        certificates(browser)
         manager(browser)
         mobile(browser)
     finally:

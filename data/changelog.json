@@ -1,5 +1,12 @@
 [
   {
+    "version": "1.2.0",
+    "text": {
+      "ru": "«Быстрые наброски» теперь учитывают время рисования поз. Четыре именных PDF-сертификата за 5, 25, 50 и 100 часов практики.",
+      "en": "Quick sketches now tracks pose drawing time. Earn personalised PDF certificates for 5, 25, 50 and 100 hours of practice."
+    }
+  },
+  {
     "version": "1.1.0",
     "text": {
       "ru": "Обновление LAB. Палитры из фото, рулетка идей, экспорт PNG и TXT, Помодоро и быстрые наброски по своим референсам.",

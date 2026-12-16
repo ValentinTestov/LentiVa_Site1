@@ -41,6 +41,16 @@ export function routes() {
       })
     }
   }
+  if (byId('applications', 'timer')?.module === 'timer.js') {
+    entries.push({
+      path: 'app/timer/certificates',
+      title: t('certificates'),
+      desc: t('posePractice'),
+      kind: 'certificate',
+      icon: 'medal',
+      keywords: 'PDF',
+    })
+  }
   return entries
 }
 export function resolve(path) {
@@ -53,7 +63,8 @@ export function resolve(path) {
     if (['external', 'page'].includes(tool.mode)) return { url: tool.url }
     if (!/^[\w-]+\.js$/.test(tool.module)) return null
     return {
-      key: path,
+      // All timer views share one window, reference set and practice clock.
+      key: tool.module === 'timer.js' ? 'app/' + id : path,
       path,
       icon: tool.icon,
       title: l(tool.title),
