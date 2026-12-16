@@ -1,0 +1,150 @@
+[
+  {
+    "id": "pixel",
+    "title": "Pixel — 01",
+    "description": {
+      "ru": "Эскиз робота с экраном вместо лица. Два варианта силуэта в оранжевом и фиолетовом.",
+      "en": "A study of a robot with a screen for a face. Two silhouettes in orange and purple."
+    },
+    "category": "Characters",
+    "date": "2026-01-25",
+    "cover": "assets/artwork/pixel.svg",
+    "images": [
+      "assets/artwork/pixel-alt.svg"
+    ],
+    "video": "",
+    "tags": [
+      "robot",
+      "mascot"
+    ],
+    "tools": [
+      "SVG"
+    ],
+    "links": [],
+    "published": true,
+    "featured": true,
+    "demo": true
+  },
+  {
+    "id": "transit",
+    "title": "Transit",
+    "description": {
+      "ru": "Слои гор, солнечный диск и одинокая станция. Исследование глубины через цвет.",
+      "en": "Layered mountains, a solar disc and a lone station. A study of depth through colour."
+    },
+    "category": "Concept Art",
+    "date": "2026-01-20",
+    "cover": "assets/artwork/transit.svg",
+    "images": [
+      "assets/artwork/transit-alt.svg"
+    ],
+    "video": "",
+    "tags": [
+      "landscape",
+      "sun"
+    ],
+    "tools": [
+      "SVG"
+    ],
+    "links": [],
+    "published": true,
+    "featured": false,
+    "demo": true
+  },
+  {
+    "id": "neko",
+    "title": "Neko",
+    "description": {
+      "ru": "Графический персонаж из простых форм.",
+      "en": "A graphic character built from simple shapes."
+    },
+    "category": "Characters",
+    "date": "2026-01-16",
+    "cover": "assets/artwork/neko.svg",
+    "images": [],
+    "video": "",
+    "tags": [
+      "cat",
+      "mascot"
+    ],
+    "tools": [
+      "SVG"
+    ],
+    "links": [],
+    "published": true,
+    "featured": true,
+    "demo": true
+  },
+  {
+    "id": "phase",
+    "title": "Phase shift",
+    "description": {
+      "ru": "Эксперимент с орбитами, ритмом и линией.",
+      "en": "An experiment in orbits, rhythm and line."
+    },
+    "category": "Experiments",
+    "date": "2026-01-12",
+    "cover": "assets/artwork/phase.svg",
+    "images": [],
+    "video": "assets/video/phase.mp4",
+    "tags": [
+      "abstract",
+      "geometry"
+    ],
+    "tools": [
+      "SVG"
+    ],
+    "links": [],
+    "published": true,
+    "featured": false,
+    "demo": true
+  },
+  {
+    "id": "bloom",
+    "title": "Bloom",
+    "description": {
+      "ru": "Плакат с модульным цветочным орнаментом.",
+      "en": "A poster featuring a modular flower pattern."
+    },
+    "category": "Illustrations",
+    "date": "2026-01-08",
+    "cover": "assets/artwork/bloom.svg",
+    "images": [],
+    "video": "",
+    "tags": [
+      "poster",
+      "flower"
+    ],
+    "tools": [
+      "SVG"
+    ],
+    "links": [],
+    "published": true,
+    "featured": true,
+    "demo": true
+  },
+  {
+    "id": "room",
+    "title": "Frame / 06",
+    "description": {
+      "ru": "Этюд архитектурного пространства в перспективе.",
+      "en": "A perspective study of architectural space."
+    },
+    "category": "Interior Design",
+    "date": "2026-01-01",
+    "cover": "assets/artwork/room.svg",
+    "images": [],
+    "video": "",
+    "tags": [
+      "architecture",
+      "light"
+    ],
+    "tools": [
+      "SVG"
+    ],
+    "links": [],
+    "published": true,
+    "featured": false,
+    "demo": true
+  }
+]

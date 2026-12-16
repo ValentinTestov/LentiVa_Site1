@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru" data-theme="brand">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>LentiVa OS — Valentin Testov · Creative Edition</title>
+    <meta
+      name="description"
+      content="Валентин Тестов (LentiVa) — художник и дизайнер. Персонажи, иллюстрации, творческие инструменты и заказы в LentiVa OS."
+    />
+    <meta name="theme-color" content="#f5f5f3" />
+    <meta property="og:title" content="LentiVa OS — Creative Edition" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:description"
+      content="Рабочий стол Валентина Тестова — портфолио, творческие инструменты и услуги."
+    />
+    <meta
+      property="og:image"
+      content="https://valentintestov.github.io/LentiVa_Site1/assets/wallpapers/signal.webp"
+    />
+    <meta property="og:url" content="https://valentintestov.github.io/LentiVa_Site1/" />
+    <link rel="icon" href="./favicon.svg" />
+    <link
+      rel="preload"
+      as="font"
+      href="./assets/fonts/inter-latin-wght-normal.woff2"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="preload" as="image" href="./assets/wallpapers/signal.webp" />
+    <link rel="stylesheet" href="./css/tokens.css" />
+    <link rel="stylesheet" href="./css/system.css" />
+    <link rel="stylesheet" href="./css/components.css" />
+    <link rel="stylesheet" href="./css/animations.css" />
+    <link rel="stylesheet" href="./css/responsive.css" />
+    <script type="module" src="./js/main.js"></script>
+  </head>
+  <body>
+    <div id="wall" aria-hidden="true"></div>
+    <header id="bar"></header>
+    <main id="desktop"></main>
+    <div id="windows"></div>
+    <nav id="dock" aria-label="Dock"></nav>
+    <dialog id="command"></dialog>
+    <dialog id="viewer"></dialog>
+    <div id="notice" role="status"></div>
+    <div id="boot"><img src="./favicon.svg" alt="" />LentiVa OS<button>Пропустить</button></div>
+    <noscript
+      ><style>
+        #boot {
+          display: none;
+        }</style
+      >Для работы LentiVa OS включите JavaScript.</noscript
+    >
+  </body>
+</html>

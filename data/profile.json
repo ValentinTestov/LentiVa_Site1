@@ -1,0 +1,24 @@
+{
+  "name": "Valentin Testov",
+  "alias": "LentiVa",
+  "bio": {
+    "ru": "LentiVa OS — независимая творческая система Валентина Тестова. Здесь я собираю своих персонажей, иллюстрации, проекты интерьеров и инструменты для работы с графикой.",
+    "en": "LentiVa OS is the independent creative system of Valentin Testov. This is where I bring together my characters, illustrations, interior projects and tools for making art."
+  },
+  "status": {
+    "ru": "Система в разработке",
+    "en": "System in development"
+  },
+  "contactId": "contact",
+  "modules": [
+    "Character Art",
+    "Concept Art",
+    "Digital Illustration",
+    "Interior Design",
+    "3D & CGI",
+    "Game Development",
+    "Motion Design",
+    "AI Filmmaking",
+    "Creative Tools"
+  ]
+}

@@ -1,0 +1,118 @@
+@keyframes rise {
+  from {
+    opacity: 0.72;
+    transform: translateY(10px) scale(0.97);
+  }
+}
+@keyframes bootmark {
+  from {
+    transform: rotate(-12deg) scale(0.54);
+  }
+}
+@keyframes disappear {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes float-print {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 calc(-0.75% * var(--fx));
+  }
+}
+[data-motion='on'] body:not(.busy) .print {
+  animation: float-print 14s ease-in-out infinite;
+}
+@keyframes blink {
+  50% {
+    box-shadow: 0 0 0 5px #92e13616;
+  }
+}
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spinner {
+  margin: 10% auto;
+  width: 26px;
+  height: 26px;
+  border: 3px solid var(--line);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: turn 0.7s linear infinite;
+}
+#boot img {
+  animation: bootmark 0.38s cubic-bezier(0.2, 0.8, 0.3, 1.45);
+}
+#boot.ready {
+  animation: disappear 0.33s ease-out forwards;
+  pointer-events: none;
+}
+.led {
+  animation: blink 3s ease-in-out infinite;
+}
+.window,
+dialog[open],
+.print,
+.shortcut {
+  animation: rise 0.23s cubic-bezier(0.22, 0.8, 0.25, 1);
+}
+.shortcut img,
+.shortcut div:before,
+#dock button,
+#dock a,
+.btn,
+.tile img,
+#notice {
+  transition:
+    transform 0.28s cubic-bezier(0.23, 1.4, 0.4, 1),
+    opacity 0.2s,
+    background-color 0.15s;
+}
+@media (hover: hover) {
+  .shortcut:hover img,
+  .shortcut:focus-visible img {
+    transform: translateY(calc(-13px * var(--fx))) rotateY(var(--tilt, 0deg))
+      scale(calc(1 + 0.115 * var(--fx)));
+  }
+  .shortcut:hover div::before {
+    opacity: 0.45;
+    transform: scale(0.83);
+  }
+  #dock button:hover,
+  #dock a:hover {
+    transform: translateY(calc(-5px * var(--fx))) scale(calc(1 + 0.12 * var(--fx)));
+  }
+  .tile:hover img {
+    transform: scale(1.035);
+  }
+}
+.shortcut:active img,
+.btn:active {
+  transform: scale(0.95);
+}
+[data-motion='off'] *,
+[data-motion='off'] *::after,
+[data-motion='off'] *::before {
+  animation: none !important;
+  transition: none !important;
+}
+[data-motion='off'] :is(.shortcut img, #dock button, #dock a, .print, .tile img) {
+  transform: none !important;
+}
+[data-motion='off'] .shine {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::after,
+  *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}

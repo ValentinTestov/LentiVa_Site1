@@ -1,0 +1,310 @@
+@media (min-width: 721px) and (max-aspect-ratio: 6/5) {
+  #identity {
+    left: 5vw;
+    width: 40vw;
+    top: 45%;
+  }
+  h1 {
+    font-size: 8.15vw;
+  }
+  .print {
+    background-size: auto 100%;
+    max-width: 58vw;
+    background-position: 7% center;
+  }
+  .shortcuts {
+    margin-inline: -2vw;
+  }
+  .shortcut {
+    --size: 10.5vw;
+  }
+  .wall-control {
+    left: 15px;
+  }
+  #dock {
+    gap: 0;
+  }
+}
+@media (max-width: 850px) {
+  #dock {
+    gap: 1px;
+    padding: 7px;
+  }
+  #dock .icon-btn,
+  .task {
+    width: 41px;
+    height: 42px;
+  }
+  .wall-control {
+    font-size: 11px;
+  }
+  .wall-control .icon-btn {
+    width: 26px;
+  }
+}
+@media (max-width: 720px), (max-height: 520px) {
+  :root {
+    --bar: calc(48px + env(safe-area-inset-top));
+    --foot: calc(72px + env(safe-area-inset-bottom));
+    --space: 14px;
+  }
+  #bar {
+    gap: 0;
+  }
+  #bar #home {
+    font-size: 15px;
+    gap: 6px;
+  }
+  #home svg {
+    width: 25px;
+  }
+  #bar .line,
+  #clock span,
+  #bar .lang svg {
+    display: none;
+  }
+  #bar .lang {
+    font-size: 12px;
+  }
+  #bar .presence {
+    font-size: 0;
+    gap: 0;
+  }
+  .led {
+    width: 6px;
+    height: 6px;
+  }
+  #clock {
+    font-size: 13px;
+    margin-left: 6px;
+  }
+  #bar .icon-btn {
+    width: 34px;
+  }
+  #windows {
+    inset: var(--bar) 0 var(--foot);
+  }
+  .window,
+  .window[data-app] {
+    position: absolute;
+    inset: 0 !important;
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+  }
+  .window:not(.active) {
+    display: none;
+  }
+  .titlebar {
+    min-height: 46px;
+    padding: 4px 10px;
+    cursor: default;
+  }
+  .titlebar span {
+    font-size: 11px;
+  }
+  .titlebar .icon-btn {
+    width: 39px;
+    height: 38px;
+  }
+  .titlebar [data-wm='max'] {
+    display: none;
+  }
+  .busy #desktop {
+    visibility: hidden;
+  }
+  .busy #wall {
+    opacity: 0.25;
+  }
+  #dock {
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    border-radius: 18px;
+    gap: 0;
+    justify-content: safe center;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 5px;
+  }
+  #dock .icon-btn,
+  #dock .task {
+    width: clamp(35px, 11.4vw, 46px);
+    height: 42px;
+    flex-shrink: 0;
+  }
+  #dock .line {
+    margin: 0 4px;
+    height: 19px;
+  }
+  #dock svg {
+    width: 21px;
+  }
+  #dock .task img {
+    width: 29px;
+    height: 29px;
+  }
+  .marks {
+    display: none;
+  }
+  .results button {
+    padding-inline: 7px;
+    gap: 10px;
+  }
+}
+@media (max-width: 720px) and (orientation: portrait) {
+  /* Reserve the full shortcut stack, even with a short mobile viewport. */
+  #wall {
+    bottom: calc(var(--foot) + 26.5vh + 72px);
+  }
+  .print {
+    width: 100%;
+    max-width: none;
+    background-size: cover;
+    background-position: center 10%;
+  }
+  #wall {
+    mask-image: linear-gradient(black 0 74%, transparent);
+  }
+  #identity {
+    width: 100%;
+    left: 0;
+    top: auto;
+    bottom: calc(var(--foot) + 4.5vh);
+    transform: none;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+  }
+  .edition {
+    font-size: 10px;
+    gap: 9px;
+    margin-bottom: 7px;
+  }
+  .edition i {
+    height: 11px;
+    width: 28px;
+  }
+  h1 {
+    font-size: min(15vw, 8.5vh);
+  }
+  .shortcuts {
+    width: min(98%, 460px);
+    margin: 3vh auto 0;
+  }
+  .shortcut {
+    --size: min(21vw, 10.5vh);
+  }
+  .shortcut div {
+    margin-bottom: 5px;
+  }
+  .shortcut b {
+    font-size: 15px;
+  }
+  .shortcut span {
+    font-size: 11px;
+    line-height: 1.2;
+  }
+  .wall-control,
+  .expand {
+    top: 12px;
+    bottom: auto;
+    height: 36px;
+    border-radius: 11px;
+  }
+  .expand {
+    width: 36px;
+  }
+  .wall-control {
+    font-size: 11px;
+    padding: 0 2px;
+  }
+  .wall-control .icon-btn:first-child {
+    display: none;
+  }
+  .wall-control .icon-btn {
+    width: 30px;
+  }
+}
+@supports (height: 100dvh) {
+  @media (max-width: 720px) and (orientation: portrait) {
+    #wall {
+      bottom: calc(var(--foot) + 26.5dvh + 72px);
+    }
+    #identity {
+      bottom: calc(var(--foot) + 4.5dvh);
+    }
+    h1 {
+      font-size: min(15vw, 8.5dvh);
+    }
+    .shortcuts {
+      margin-top: 3dvh;
+    }
+    .shortcut {
+      --size: min(21vw, 10.5dvh);
+    }
+  }
+}
+@media (min-aspect-ratio: 2/1) {
+  .print {
+    background-position: 0 22%;
+  }
+}
+@media (max-width: 720px) and (orientation: landscape), (max-height: 520px) {
+  :root {
+    --bar: 39px;
+    --foot: 54px;
+  }
+  #identity {
+    left: 5vw;
+    width: 40vw;
+    top: 42%;
+  }
+  .shortcut {
+    --size: min(10vw, 16vh);
+  }
+  .shortcut b {
+    font-size: 13px;
+  }
+  .shortcut span,
+  .wall-control,
+  .expand {
+    display: none;
+  }
+  .shortcut div {
+    margin-bottom: 4px;
+  }
+  .shortcuts {
+    margin-top: 5vh;
+  }
+  .edition {
+    font-size: 9px;
+  }
+  #dock {
+    padding: 3px;
+    bottom: 5px;
+  }
+  #dock .icon-btn,
+  #dock .task {
+    width: 38px;
+    height: 35px;
+  }
+  .titlebar {
+    min-height: 38px;
+    padding-block: 0;
+  }
+  #command {
+    margin-top: 4vh;
+  }
+}
+@media (max-width: 370px) {
+  #bar .presence {
+    display: none;
+  }
+  .shortcut span {
+    font-size: 10px;
+  }
+  #dock .line {
+    margin-inline: 2px;
+  }
+}

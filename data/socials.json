@@ -1,0 +1,142 @@
+[
+  {
+    "id": "telegram",
+    "title": "Telegram",
+    "icon": "telegram",
+    "url": "https://t.me/lenti_va",
+    "published": true
+  },
+  {
+    "id": "contact",
+    "title": "@vtestov",
+    "icon": "telegram",
+    "url": "https://t.me/vtestov",
+    "published": true
+  },
+  {
+    "id": "instagram",
+    "title": "Instagram EN",
+    "icon": "instagram",
+    "url": "https://www.instagram.com/lenti_va/",
+    "published": true
+  },
+  {
+    "id": "instagram-ru",
+    "title": "Instagram RU",
+    "icon": "instagram",
+    "url": "https://www.instagram.com/lenti_va_ru/",
+    "published": true
+  },
+  {
+    "id": "youtube",
+    "title": "YouTube",
+    "icon": "youtube",
+    "url": "https://youtube.com/@lentiva",
+    "published": true
+  },
+  {
+    "id": "tiktok",
+    "title": "TikTok",
+    "icon": "tiktok",
+    "url": "https://www.tiktok.com/@lenti_va",
+    "published": true
+  },
+  {
+    "id": "vk",
+    "title": "VK",
+    "icon": "vk",
+    "url": "https://vk.com/lentiva",
+    "published": true
+  },
+  {
+    "id": "artstation",
+    "title": "ArtStation",
+    "icon": "artstation",
+    "url": "https://www.artstation.com/lentiva",
+    "published": true
+  },
+  {
+    "id": "behance",
+    "title": "Behance",
+    "icon": "behance",
+    "url": "https://www.behance.net/valetintestov",
+    "published": true
+  },
+  {
+    "id": "bluesky",
+    "title": "Bluesky",
+    "icon": "bluesky",
+    "url": "https://bsky.app/profile/lentiva.bsky.social",
+    "published": true
+  },
+  {
+    "id": "x",
+    "title": "X",
+    "icon": "x",
+    "url": "https://x.com/minevalya",
+    "published": true
+  },
+  {
+    "id": "github",
+    "title": "GitHub",
+    "icon": "github",
+    "url": "https://github.com/ValentinTestov",
+    "published": true
+  },
+  {
+    "id": "itch",
+    "title": "itch.io",
+    "icon": "itchdotio",
+    "url": "https://lentiva.itch.io/",
+    "published": true
+  },
+  {
+    "id": "interior",
+    "title": "Testov Interior",
+    "icon": "globe",
+    "url": "https://valentintestov.github.io/testovinterior/",
+    "published": true
+  },
+  {
+    "id": "mp4",
+    "title": "TESTOV.MP4",
+    "icon": "instagram",
+    "url": "https://www.instagram.com/testov.mp4/",
+    "published": true
+  },
+  {
+    "id": "carrd",
+    "title": "Carrd",
+    "icon": "globe",
+    "url": "https://lentiva.carrd.co/",
+    "published": true
+  },
+  {
+    "id": "pinterest",
+    "title": "Pinterest",
+    "icon": "pinterest",
+    "url": "",
+    "published": false
+  },
+  {
+    "id": "threads",
+    "title": "Threads",
+    "icon": "threads",
+    "url": "",
+    "published": false
+  },
+  {
+    "id": "twitch",
+    "title": "Twitch",
+    "icon": "twitch",
+    "url": "",
+    "published": false
+  },
+  {
+    "id": "kwork",
+    "title": "Kwork",
+    "icon": "globe",
+    "url": "",
+    "published": false
+  }
+]

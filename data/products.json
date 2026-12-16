@@ -1,0 +1,71 @@
+[
+  {
+    "id": "brushes",
+    "title": {
+      "ru": "Набор кистей",
+      "en": "Brush pack"
+    },
+    "description": {
+      "ru": "Кисти для чистых контуров и штриховки. Набор в планах.",
+      "en": "Brushes for clean lines and hatching. Planned release."
+    },
+    "category": "Digital Assets",
+    "cover": "assets/artwork/brushes.svg",
+    "images": [
+      "assets/artwork/neko.svg"
+    ],
+    "variants": [],
+    "price": null,
+    "currency": "RUB",
+    "status": "soon",
+    "url": "",
+    "published": true
+  },
+  {
+    "id": "prints",
+    "title": {
+      "ru": "Серия принтов",
+      "en": "Art prints"
+    },
+    "description": {
+      "ru": "Планируемая серия печатных постеров.",
+      "en": "A planned series of printed posters."
+    },
+    "category": "LentiVa Merchandise",
+    "cover": "assets/artwork/prints.svg",
+    "images": [
+      "assets/artwork/transit.svg"
+    ],
+    "variants": [
+      "A4",
+      "A3"
+    ],
+    "price": null,
+    "currency": "RUB",
+    "status": "soon",
+    "url": "",
+    "published": true
+  },
+  {
+    "id": "stickers",
+    "title": {
+      "ru": "Стикерпак",
+      "en": "Sticker pack"
+    },
+    "description": {
+      "ru": "Лист наклеек с персонажами LentiVa. В разработке.",
+      "en": "A sheet of LentiVa character stickers. In development."
+    },
+    "category": "LentiVa Merchandise",
+    "cover": "assets/artwork/stickers.svg",
+    "images": [
+      "assets/artwork/pixel.svg"
+    ],
+    "variants": [],
+    "price": null,
+    "currency": "RUB",
+    "status": "soon",
+    "url": "",
+    "published": true
+  }
+]

@@ -1,0 +1,120 @@
+[
+  {
+    "id": "commission",
+    "title": {
+      "ru": "Рисунок на заказ",
+      "en": "Art commission"
+    },
+    "description": {
+      "ru": "Опишите героя, настроение и важные детали. Скопируйте заявку и отправьте мне в Telegram, чтобы обсудить сроки и стоимость.",
+      "en": "Describe the subject, mood and important details. Copy the brief and message me on Telegram to discuss timing and cost."
+    },
+    "category": "Art Commissions",
+    "cover": "assets/artwork/commission.svg",
+    "images": [
+      "assets/artwork/pixel.svg",
+      "assets/artwork/neko.svg"
+    ],
+    "variants": [],
+    "price": null,
+    "currency": "RUB",
+    "status": "request",
+    "url": "",
+    "published": true,
+    "configurator": true,
+    "rates": {
+      "portrait": null,
+      "half": null,
+      "full": null,
+      "sketch": null,
+      "color": null,
+      "detail": null,
+      "plain": null,
+      "scene": null
+    }
+  },
+  {
+    "id": "service-1",
+    "title": {
+      "ru": "Дизайн персонажа",
+      "en": "Character design"
+    },
+    "description": {
+      "ru": "Образ героя, его характер, одежда и аксессуары.",
+      "en": "Character, outfit and accessories."
+    },
+    "category": "Character Design",
+    "cover": "assets/artwork/pixel-alt.svg",
+    "images": [],
+    "variants": [],
+    "price": null,
+    "currency": "RUB",
+    "status": "request",
+    "url": "",
+    "published": true,
+    "configurator": false
+  },
+  {
+    "id": "service-2",
+    "title": {
+      "ru": "Концепт-арт",
+      "en": "Concept art"
+    },
+    "description": {
+      "ru": "Разработка визуального мира для вашего проекта.",
+      "en": "World building for your project."
+    },
+    "category": "Concept Art",
+    "cover": "assets/artwork/transit.svg",
+    "images": [],
+    "variants": [],
+    "price": null,
+    "currency": "RUB",
+    "status": "request",
+    "url": "",
+    "published": true,
+    "configurator": false
+  },
+  {
+    "id": "service-3",
+    "title": {
+      "ru": "Иллюстрация",
+      "en": "Illustration"
+    },
+    "description": {
+      "ru": "Самостоятельная иллюстрация или обложка.",
+      "en": "A standalone illustration or cover."
+    },
+    "category": "Illustrations",
+    "cover": "assets/artwork/bloom.svg",
+    "images": [],
+    "variants": [],
+    "price": null,
+    "currency": "RUB",
+    "status": "request",
+    "url": "",
+    "published": true,
+    "configurator": false
+  },
+  {
+    "id": "service-4",
+    "title": {
+      "ru": "Моушн и ИИ-видео",
+      "en": "Motion & AI video"
+    },
+    "description": {
+      "ru": "Обсудим идею, раскадровку и формат ролика.",
+      "en": "Discuss your idea, storyboard and video format."
+    },
+    "category": "Motion & AI Video",
+    "cover": "assets/artwork/phase.svg",
+    "images": [],
+    "variants": [],
+    "price": null,
+    "currency": "RUB",
+    "status": "request",
+    "url": "",
+    "published": true,
+    "configurator": false
+  }
+]

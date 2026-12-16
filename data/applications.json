@@ -1,0 +1,92 @@
+[
+  {
+    "id": "palette",
+    "title": {
+      "ru": "Генератор палитр",
+      "en": "Palette generator"
+    },
+    "description": {
+      "ru": "Создайте палитру и скопируйте HEX-коды.",
+      "en": "Generate a palette and copy HEX codes."
+    },
+    "version": "1.0",
+    "status": "Stable",
+    "mode": "window",
+    "module": "palette.js",
+    "url": "",
+    "icon": "palette",
+    "published": true
+  },
+  {
+    "id": "ideas",
+    "title": {
+      "ru": "Идеи для рисунка",
+      "en": "Drawing prompts"
+    },
+    "description": {
+      "ru": "Совместите героя, место и настроение.",
+      "en": "Combine a character, a place and a mood."
+    },
+    "version": "0.9",
+    "status": "Beta",
+    "mode": "window",
+    "module": "ideas.js",
+    "url": "",
+    "icon": "ideas",
+    "published": true
+  },
+  {
+    "id": "timer",
+    "title": {
+      "ru": "Таймер для скетчей",
+      "en": "Sketch timer"
+    },
+    "description": {
+      "ru": "Сессии для рисования с натуры.",
+      "en": "Timed life drawing sessions."
+    },
+    "version": "0.1",
+    "status": "Experimental",
+    "mode": "fullscreen",
+    "module": "timer.js",
+    "url": "",
+    "icon": "timer",
+    "published": true
+  },
+  {
+    "id": "light",
+    "title": {
+      "ru": "Калькулятор освещения",
+      "en": "Lighting calculator"
+    },
+    "description": {
+      "ru": "Расчёт освещённости в помещении.",
+      "en": "Room lighting estimates."
+    },
+    "version": "",
+    "status": "Coming Soon",
+    "mode": "window",
+    "module": "",
+    "url": "",
+    "icon": "light",
+    "published": true
+  },
+  {
+    "id": "check",
+    "title": {
+      "ru": "Приёмка квартиры",
+      "en": "Apartment checklist"
+    },
+    "description": {
+      "ru": "Чек-лист для осмотра квартиры.",
+      "en": "A checklist for inspecting your apartment."
+    },
+    "version": "",
+    "status": "Coming Soon",
+    "mode": "window",
+    "module": "",
+    "url": "",
+    "icon": "check",
+    "published": true
+  }
+]

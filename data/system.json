@@ -1,0 +1,39 @@
+{
+  "name": "LentiVa OS",
+  "edition": "Creative Edition",
+  "version": "1.0.0",
+  "apps": {
+    "core": "CORE",
+    "lab": "LAB",
+    "supply": "SUPPLY"
+  },
+  "wallpapers": [
+    "signal",
+    "orbit",
+    "pulse"
+  ],
+  "artCategories": [
+    "Characters",
+    "Illustrations",
+    "Sketchbook",
+    "Concept Art",
+    "3D & CGI",
+    "Interior Design",
+    "Animation",
+    "AI Video",
+    "Games",
+    "Experiments"
+  ],
+  "supplyCategories": [
+    "Art Commissions",
+    "Character Design",
+    "Concept Art",
+    "Illustrations",
+    "Motion & AI Video",
+    "Digital Assets",
+    "Creative Tools",
+    "LentiVa Merchandise"
+  ],
+  "metrikaId": null,
+  "siteUrl": "https://valentintestov.github.io/LentiVa_Site1/"
+}
